@@ -1,6 +1,7 @@
 ---
 name: credentials
-description: The three secret stores an app can use — sops-encrypted file, Rails encrypted credentials, GitHub Actions secrets — how to tell from the repo which one an app uses, and per store the commands to list key names, read one key, add or change a key, rotate, and verify a key exists without printing its value. Also: moving a plaintext `.env` into a store. Production decrypts and writes need the user's confirmation. Use when asked "where are X's secrets", "add this secret", "rotate this key", or before touching `.sops.yaml`, `*.enc*` or `credentials/*.yml.enc`. Invoke as /credentials [app] [env].
+description: >-
+  The three secret stores an app can use — sops-encrypted file, Rails encrypted credentials, GitHub Actions secrets — how to tell from the repo which one an app uses, and per store the commands to list key names, read one key, add or change a key, rotate, and verify a key exists without printing its value. Also: moving a plaintext `.env` into a store. Production decrypts and writes need the user's confirmation. Use when asked "where are X's secrets", "add this secret", "rotate this key", or before touching `.sops.yaml`, `*.enc*` or `credentials/*.yml.enc`. Invoke as /credentials [app] [env].
 argument-hint: "[app] [env]"
 ---
 
