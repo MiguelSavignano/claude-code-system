@@ -1,11 +1,13 @@
 # claude-code-system
 
-Article about my AI path:
-
-[https://miguelsavignano.wordpress.com/](https://miguelsavignano.wordpress.com/2026/10/24/building-my-own-ai-engineering-environment/)
-
 Skills and agents for Claude Code that encode how a web team works with AI: from refining a
 ticket to shipping, observing and operating the change in production.
+
+[![Claude Code takes a Jira ticket through implementation and testing, then checks each acceptance criterion before returning evidence to the ticket.](docs/images/ai-engineering-workflow.png)](https://miguelsavignano.wordpress.com/2026/10/24/building-my-own-ai-engineering-environment/)
+
+The diagram comes from [Building My Own AI Engineering Environment](https://miguelsavignano.wordpress.com/2026/10/24/building-my-own-ai-engineering-environment/).
+To design a first workflow for your own tools and preferences, install the skills below and run
+`/first-system` in Claude Code.
 
 They are **company-agnostic**. Organization-specific facts (repo names, clusters, namespaces, tracker
 project, design-system links, which app uses which secret store) are left as placeholders or
@@ -102,6 +104,7 @@ to the name, as in `/engineering-system:opportunity`.
 
 | Skill | What it covers |
 |---|---|
+| `/first-system` | Design your first Claude Code workflow around one recurring task and choose which MCP connection it needs |
 | `/skill-design` | How to write or review a skill in this repo |
 | `/repository-git` | Branch, commit and PR conventions for contributors to this repository |
 | `/release-version` | Choose the next plugin version and verify its release |
