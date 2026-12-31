@@ -3,7 +3,7 @@
 Skills and agents for Claude Code that encode how a web team works with AI: from refining a
 ticket to shipping, observing and operating the change in production.
 
-[![Claude Code takes a Jira ticket through implementation and testing, then checks each acceptance criterion before returning evidence to the ticket.](docs/images/ai-engineering-workflow.png)](https://miguelsavignano.wordpress.com/2026/10/24/building-my-own-ai-engineering-environment/)
+[![Claude Code implements and tests an epic, user story, or task, then checks each acceptance criterion and records the evidence in the work item.](docs/images/ai-engineering-workflow.png)](https://miguelsavignano.wordpress.com/2026/10/24/building-my-own-ai-engineering-environment/)
 
 The diagram comes from [Building My Own AI Engineering Environment](https://miguelsavignano.wordpress.com/2026/10/24/building-my-own-ai-engineering-environment/).
 To design a first workflow, copy or symlink just the `skills/first-system` folder into your
