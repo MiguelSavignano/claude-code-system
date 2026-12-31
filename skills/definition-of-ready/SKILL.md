@@ -1,6 +1,7 @@
 ---
 name: definition-of-ready
-description: Checks whether a ticket (Jira, GitHub Projects, Asana or any tracker) in Refining can move to Refined (the "Definition of Ready") — a pass/fail list with evidence taken only from the ticket: in Refining, owner and Epic, goal, checkable acceptance criteria, output artifacts, repos, expensive decisions closed, policy labels without "-ask", no open blocker (including reverse "blocks" links) and design if something visible changes; the rule for which open questions may wait; and a report table (item | pass/fail | evidence). It never moves the ticket: a person always passes this step. Use in refinement, in sprint planning, or when someone asks "can I start PROJ-123?" or "which tickets are ready?". Invoke as /definition-of-ready [TICKET-KEY | sprint | refining].
+description: >-
+  Checks whether a ticket (Jira, GitHub Projects, Asana or any tracker) in Refining can move to Refined (the "Definition of Ready") — a pass/fail list with evidence taken only from the ticket: in Refining, owner and Epic, goal, checkable acceptance criteria, output artifacts, repos, expensive decisions closed, policy labels without "-ask", no open blocker (including reverse "blocks" links) and design if something visible changes; the rule for which open questions may wait; and a report table (item | pass/fail | evidence). It never moves the ticket: a person always passes this step. Use in refinement, in sprint planning, or when someone asks "can I start PROJ-123?" or "which tickets are ready?". Invoke as /definition-of-ready [TICKET-KEY | sprint | refining].
 ---
 
 # definition-of-ready — can this ticket move to Refined?

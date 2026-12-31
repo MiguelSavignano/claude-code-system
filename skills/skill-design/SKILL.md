@@ -48,7 +48,4 @@ Propose the cut before rewriting.
 
 1. Add or update the skill's row in the README skills table (right section).
 2. Update the skills that should link to it, and any link to a renamed or removed skill.
-3. Open the PR with `/pull-request`.
-
-If this repo ever becomes a plugin marketplace: bump the version in `plugin.json` and
-`marketplace.json`, and run `claude plugin validate .` before the PR.
+3. Follow `/repository-git` and `/release-version` before opening the PR.

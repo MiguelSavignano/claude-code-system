@@ -27,7 +27,7 @@ How each concept is done in each tool — **read only the one your team uses**:
 
 | Level | Type | For |
 |---|---|---|
-| 1 | **Epic** | A goal, functional area or project spanning several sprints |
+| 1 | **Epic** | A goal or project with a checkable finish spanning several sprints |
 | 0 | **Story** | A user-facing requirement or capability |
 | 0 | **Task** | Technical or implementation work (enablers included) |
 | 0 | **Bug** | Fixing incorrect behavior that already exists |
@@ -39,8 +39,8 @@ label, custom field). Verify against your project before creating.
 
 ## Epic: a goal, not a folder
 
-Create an Epic only for a project, a management goal or an area with several Stories/Tasks
-lasting several sprints. **Not** for a technical task, a bug, an endpoint, a migration, a UI
+Create an Epic only for an outcome with several Stories/Tasks lasting several sprints.
+Write one checkable sentence that says when it can close. Group ongoing work by domain. **Not** for a technical task, a bug, an endpoint, a migration, a UI
 change or a one-off request.
 
 > "Is this something the team would want to see as a main goal when reviewing the next

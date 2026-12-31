@@ -1,0 +1,83 @@
+name: Plugin version and release
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: version
+        name: Check plugin version against the base
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          manifest=.claude-plugin/plugin.json
+          version=$(jq -er .version "$manifest")
+          pattern='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
+          if [[ ! $version =~ $pattern ]]; then
+            echo "Expected a stable SemVer version in $manifest." >&2
+            exit 1
+          fi
+
+          name=$(jq -er .name "$manifest")
+          jq -e --arg name "$name" '
+            .plugins | any(.name == $name and .source == "./" and (has("version") | not))
+          ' .claude-plugin/marketplace.json > /dev/null
+
+          if [[ -n $BASE_SHA && $BASE_SHA != 0000000000000000000000000000000000000000 ]] &&
+             git cat-file -e "$BASE_SHA:$manifest" 2>/dev/null; then
+            previous=$(git show "$BASE_SHA:$manifest" | jq -er .version)
+            if [[ "$version" == "$previous" ||
+                  $(printf '%s\n' "$previous" "$version" | sort -V | tail -n 1) != "$version" ]]; then
+              echo "Increase the plugin version above $previous before integrating." >&2
+              exit 1
+            fi
+          fi
+
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  publish:
+    if: github.event_name == 'push'
+    needs: version
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Tag the main commit and publish release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          tag="v$VERSION"
+          if ! git show-ref --verify --quiet "refs/tags/$tag"; then
+            git -c user.name='github-actions[bot]' \
+                -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+                tag -a "$tag" "$GITHUB_SHA" -m "Release $VERSION"
+            git push origin "refs/tags/$tag"
+          fi
+
+          tagged_commit=$(git rev-parse "refs/tags/$tag^{commit}")
+          if [[ "$tagged_commit" != "$GITHUB_SHA" ]]; then
+            echo "$tag is already assigned to $tagged_commit." >&2
+            exit 1
+          fi
+
+          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
+          fi

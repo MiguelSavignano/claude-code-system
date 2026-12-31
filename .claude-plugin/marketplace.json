@@ -1,0 +1,14 @@
+{
+  "name": "claude-code-system",
+  "owner": {
+    "name": "Miguel Savignano"
+  },
+  "plugins": [
+    {
+      "name": "engineering-system",
+      "source": "./",
+      "description": "Portable product, engineering, and delivery skills and agents for Claude Code."
+    }
+  ],
+  "description": "Product, engineering, and delivery workflows for Claude Code."
+}

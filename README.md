@@ -12,6 +12,36 @@ project, design-system links, which app uses which secret store) are left as pla
 "Fill this in for your organization" tables. Fill them in your own fork, or better, keep them in your
 team wiki and let the skills read them from there.
 
+## Install
+
+In Claude Code, add the GitHub marketplace and install the plugin:
+
+```text
+/plugin marketplace add MiguelSavignano/claude-code-system
+/plugin install engineering-system@claude-code-system
+```
+
+Run `/reload-plugins` if prompted. Try `/engineering-system:opportunity <problem>` or
+`/engineering-system:epic-evidence <epic>`. To use the Product Owner, ask Claude Code to use
+the `engineering-system:product-owner` agent to draft or review an epic.
+
+To update, run `/plugin marketplace update claude-code-system` followed by
+`/plugin update engineering-system@claude-code-system`. To pin a release when adding the
+marketplace, use `MiguelSavignano/claude-code-system#v0.1.0`.
+
+### Install individual skills
+
+Individual skills also use the GitHub-based installation pattern from
+[docs-ingestion](https://github.com/devmasx/docs-ingestion):
+
+```sh
+npx skills add https://github.com/MiguelSavignano/claude-code-system --skill opportunity --skill epic-evidence
+```
+
+The native plugin includes the agents and the full skill set. The selective installer
+copies the skills you name. Install companion skills as needed or use the native plugin
+for the full workflow.
+
 ## Placeholders
 
 | Placeholder | Meaning |
@@ -24,6 +54,16 @@ team wiki and let the skills read them from there.
 | `<app>-<env>` | Namespace convention (`staging`, `production`) |
 
 ## Skills
+
+**Product**
+
+| Skill | What it covers |
+|---|---|
+| `/opportunity` | Decide whether a user problem merits discovery and write a sourced brief |
+| `/epic-evidence` | Verify which capabilities an epic has delivered and assess its closure condition |
+
+The tables use short skill names. In the native plugin, prepend `/engineering-system:`
+to the name, as in `/engineering-system:opportunity`.
 
 **Ticket lifecycle**
 
@@ -63,6 +103,8 @@ team wiki and let the skills read them from there.
 | Skill | What it covers |
 |---|---|
 | `/skill-design` | How to write or review a skill in this repo |
+| `/repository-git` | Branch, commit and PR conventions for contributors to this repository |
+| `/release-version` | Choose the next plugin version and verify its release |
 
 See [`docs/skill-design.md`](docs/skill-design.md) for how the skills fit together.
 
@@ -71,8 +113,11 @@ See [`docs/skill-design.md`](docs/skill-design.md) for how the skills fit togeth
 | Agent | What it does |
 |---|---|
 | `architect` | Senior architect and reviewer: designs implementations and stops technical debt from spreading |
+| `product-owner` | Drafts and reviews epics, stories and discovery questions as checkable product outcomes |
 
-## Install
+## Releases
 
-Copy (or symlink) `skills/*` into `~/.claude/skills/` and `agents/*` into `~/.claude/agents/`, or
-into a project's `.claude/` directory to scope them to one repo.
+Read the [release notes](https://github.com/MiguelSavignano/claude-code-system/releases)
+for each version. Every PR increments the version in `.claude-plugin/plugin.json`.
+Once the change lands on `main`, GitHub Actions creates its annotated `v<version>` tag and
+publishes the release notes. See [contributor instructions](AGENTS.md).

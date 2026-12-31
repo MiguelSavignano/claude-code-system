@@ -1,0 +1,8 @@
+{
+  "name": "engineering-system",
+  "version": "0.1.0",
+  "description": "Portable product, engineering, and delivery skills and agents for Claude Code.",
+  "author": {
+    "name": "Miguel Savignano"
+  }
+}
