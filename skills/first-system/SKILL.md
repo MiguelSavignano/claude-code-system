@@ -2,8 +2,9 @@
 name: first-system
 description: >-
   Design a first Claude Code workflow around one recurring task. Ask a few questions about the
-  user's needs, tools, working preferences and desired autonomy. Inventory their connected MCP
-  tools, identify the missing capability and propose a pilot with evidence and a human handoff.
+  user's needs, tools, working preferences and desired autonomy. Recommend which skills from this
+  repo to install for the pilot and which to skip. Identify any missing MCP capability and how
+  to verify the pilot.
   Use when someone wants to build their first Claude Code system or decide where Claude Code and MCP
   could help most. Invoke as /first-system.
 ---
@@ -23,6 +24,23 @@ Ask them together and skip any the user has already answered.
 3. What do you prefer Claude to do on its own, and where do you want to review or approve its work?
 4. Which MCP servers can Claude Code already use in this project, and is there room to develop
    and maintain a small integration if a capability is missing?
+
+## Choose which skills to install
+
+Use the repository's README as the catalog. Read a candidate's `SKILL.md` before recommending
+it. If the catalog is unavailable locally, consult the
+[public repository](https://github.com/MiguelSavignano/claude-code-system). Check which skills
+the user already has. Reuse those when they cover a pilot step.
+
+Put a skill in **Install now** only if you can name the exact step where the pilot uses it.
+Give its name, source folder and the project or personal install destination from the README.
+Include only dependencies the selected steps actually need. An empty install list is fine
+when the user already has what they need.
+
+Put close candidates in **Later** with an observable trigger for adding them. Group unrelated
+skills in **Skip for this workflow** with a short reason. For example, a pilot that only
+drafts acceptance criteria can skip deployment, operations and credentials skills.
+Keep the recommendation scoped to the pilot even if the user may expand it later.
 
 ## Choose the capability the workflow needs
 
@@ -47,14 +65,17 @@ Source for checking server status and connecting a server:
 ## Return a one-page design
 
 - **Pilot:** one recurring task, its trigger and an example input.
-- **Workflow:** who does what, where the output goes and when a person takes over. Reuse an
-  existing skill for any step it covers, such as `/refinement-context`, `/acceptance-criteria`
-  or `/test-apps`.
+- **Workflow:** who does what, where the output goes and when a person takes over.
+- **Skills:** what to reuse, install now, defer and skip. Give exact install paths for the
+  shortlist so the user can copy just those skill folders.
 - **MCP:** existing capabilities, the first connection worth testing and any custom development
   it needs. Say if the pilot can already run with current tools.
 - **First run:** how to verify success on one representative example and what evidence to keep.
 
 Example: the user chooses ticket refinement and wants to approve anything written to the
 tracker. Claude reads one issue and its linked context through the tracker MCP, drafts
-acceptance criteria in chat and cites the sources. The pilot passes when the user can check
-each criterion against the ticket and identify every decision still open.
+acceptance criteria in chat and cites the sources. If neither skill is installed, copy
+`skills/refinement-context` and `skills/acceptance-criteria` into the project's
+`.claude/skills/` directory. Defer `/definition-of-ready` until the user wants a formal
+readiness check. Skip operations and delivery skills. The pilot passes when the user can
+check each criterion against the ticket and identify every decision still open.
